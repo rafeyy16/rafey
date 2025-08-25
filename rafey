@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BrightPath Tutors — 1:1 Online Tuition</title>
+  <meta name="description" content="Premium 1:1 online tuition for Grades 1–11. Expert teachers across Math, Physics, Chemistry, Computer, English, Business, Accounts, and Economics." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons (RemixIcon) -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- GSAP for premium animations -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <style>
+    :root{
+      --bg: #0e0f12;
+      --card: #15171c;
+      --muted: #aeb3c2;
+      --text: #e9ecf5;
+      --brand: #6fd3ff;
+      --brand-2: #a7ffce;
+      --accent: #ffd166;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    [data-theme="light"]{
+      --bg:#f7f8fb; --card:#ffffff; --muted:#5b6474; --text:#16191f;
+      --brand:#1f8cff; --brand-2:#00c896; --accent:#7a5cff;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+
+    /* Container */
+    .wrap{width:min(1200px,92%);margin-inline:auto}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(14px);}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0; transition:all .3s ease}
+    .nav.scrolled{padding:8px 0;}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow:var(--shadow)}
+    .links{display:flex;gap:22px;align-items:center}
+    .links a{opacity:.85;font-weight:500}
+    .links a:hover{opacity:1}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b0d10;font-weight:700;box-shadow:var(--shadow); border:0}
+    .ghost{background:transparent;border:1px solid rgba(127,127,127,.25);color:var(--text)}
+
+    /* Theme toggle */
+    .toggle{background:var(--card);border:1px solid rgba(127,127,127,.24);border-radius:999px;padding:8px 12px;display:flex;gap:8px;align-items:center;cursor:pointer}
+    .toggle i{font-size:18px}
+
+    /* Hero */
+    .hero{position:relative;overflow:hidden}
+    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:76vh;padding:48px 0 32px}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(127,127,127,.14);border:1px solid rgba(127,127,127,.18);border-radius:999px;padding:6px 10px;font-size:12px}
+    .hero h1{font-family:Poppins,Inter,sans-serif; font-weight:700; font-size:clamp(32px,5vw,56px); line-height:1.1;margin:14px 0}
+    .hero p{color:var(--muted);font-size:18px}
+    .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+
+    /* Illustration card */
+    .illus-card{position:relative;background:var(--card);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);overflow:hidden}
+    .blob{position:absolute;inset:auto -80px -80px auto;width:320px;height:320px;background:radial-gradient(circle at 30% 30%, var(--brand), transparent 60%), radial-gradient(circle at 70% 70%, var(--brand-2), transparent 55%);filter:blur(20px);opacity:.6;pointer-events:none}
+    .device{border-radius:20px;border:1px solid rgba(127,127,127,.2);overflow:hidden}
+    .status{display:flex;gap:14px;margin-top:16px}
+    .badge{display:flex;align-items:center;gap:8px;background:rgba(127,127,127,.14);border:1px solid rgba(127,127,127,.18);padding:8px 12px;border-radius:999px;font-size:13px}
+
+    /* Trust bar */
+    .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 12px}
+    .trust .card{background:var(--card);padding:18px;border-radius:16px;display:flex;gap:12px;align-items:center;border:1px solid rgba(127,127,127,.18)}
+    .trust i{font-size:22px;color:var(--brand)}
+
+    /* How it works */
+    section{padding:70px 0}
+    .sec-title{font-family:Poppins,Inter,sans-serif;font-size:clamp(24px,3.6vw,38px);margin:0 0 14px}
+    .muted{color:var(--muted)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+    .step{background:var(--card);border:1px solid rgba(127,127,127,.18);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+    .step .num{width:34px;height:34px;display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:9px;color:#0b0d10;font-weight:800}
+
+    /* Subjects */
+    .subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+    .subject{background:var(--card);border:1px solid rgba(127,127,127,.18);border-radius:16px;padding:18px;box-shadow:var(--shadow);transition:transform .28s ease, box-shadow .28s ease}
+    .subject:hover{transform:translateY(-6px)}
+    .subject i{font-size:22px;color:var(--brand)}
+
+    /* Blog */
+    .blog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+    .post{background:var(--card);border:1px solid rgba(127,127,127,.18);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    .post .p-body{padding:18px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:20px}
+    form{background:var(--card);border:1px solid rgba(127,127,127,.18);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+    .field{display:grid;gap:8px;margin-bottom:14px}
+    .field input,.field select,.field textarea{background:#0b0d10;border:1px solid rgba(127,127,127,.24);border-radius:12px;padding:12px 14px;color:var(--text)}
+    [data-theme="light"] .field input,[data-theme="light"] .field select,[data-theme="light"] .field textarea{background:#fff}
+    label{font-weight:600;font-size:14px}
+
+    /* Footer */
+    footer{padding:50px 0 80px;color:var(--muted)}
+
+    /* WhatsApp Floating */
+    .wa{position:fixed;right:20px;bottom:20px;background:#25D366;color:#fff;width:58px;height:58px;border-radius:999px;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.45);z-index:60}
+
+    /* Cursor (desktop only) */
+    @media (pointer: fine){
+      .cursor{position:fixed;inset:auto auto 0 0;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:999px;border:2px solid var(--brand);pointer-events:none;mix-blend-mode:exclusion;z-index:70;transition:transform .06s ease}
+      .cursor.grow{transform:translate(-50%,-50%) scale(2)}
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .links{display:none}
+      .hero .wrap{grid-template-columns:1fr;min-height:auto}
+      .steps{grid-template-columns:1fr}
+      .subjects{grid-template-columns:1fr 1fr}
+      .blog{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .trust{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" aria-hidden="true"></div>
+  <header>
+    <div class="wrap nav" id="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>BrightPath Tutors</span>
+      </div>
+      <nav class="links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#how">How it Works</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="toggle" id="themeToggle" aria-label="Toggle Dark/Light"><i class="ri-sun-line"></i><i class="ri-moon-line"></i></button>
+        <a class="btn" href="#contact"><i class="ri-calendar-check-line"></i> Book a Free Trial</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><i class="ri-sparkling-2-line"></i> 1:1 Online Tuition for Grades 1–11</span>
+        <h1>Personalized learning that feels human — and performs.</h1>
+        <p>Expert tutors across core and commerce subjects. Flexible schedules, focused attention, and measurable progress for your child.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#contact"><i class="ri-whatsapp-line"></i> Start on WhatsApp</a>
+          <a class="btn ghost" href="#how"><i class="ri-play-circle-line"></i> See How It Works</a>
+        </div>
+        <div class="trust">
+          <div class="card"><i class="ri-star-smile-line"></i> 4.9/5 average parent satisfaction</div>
+          <div class="card"><i class="ri-shield-check-line"></i> Vetted, experienced teachers</div>
+          <div class="card"><i class="ri-line-chart-line"></i> Progress tracking & reports</div>
+        </div>
+      </div>
+      <div>
+        <div class="illus-card">
+          <div class="blob"></div>
+          <img class="device" alt="Student learning illustration" src="https://images.unsplash.com/photo-1584697964190-670b3c2c7945?q=80&w=1600&auto=format&fit=crop" />
+          <div class="status">
+            <div class="badge"><i class="ri-time-line"></i> Flexible schedule</div>
+            <div class="badge"><i class="ri-customer-service-2-line"></i> 1:1 focus</div>
+            <div class="badge"><i class="ri-shake-hands-line"></i> Parent partnership</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="about">
+    <div class="wrap">
+      <h2 class="sec-title">About Us</h2>
+      <p class="muted">We’re a team of dedicated educators who believe attention creates achievement. Our tutors teach with empathy and rigor, tailoring every session to the student. Families choose us for reliability, results, and a calm, caring experience.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 class="sec-title">How it Works</h2>
+      <p class="muted">Getting started is simple — and we guide you at every step.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Tell us about your child</h3>
+          <p class="muted">Share goals, grade, subjects, and schedule preferences. We’ll match you with the right tutor.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Meet your tutor</h3>
+          <p class="muted">Trial session to set a baseline and build rapport. We then craft a personalized learning plan.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Learn & track progress</h3>
+          <p class="muted">Weekly sessions with clear milestones. Parents receive progress notes and recommendations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="subjects">
+    <div class="wrap">
+      <h2 class="sec-title">Subjects We Teach</h2>
+      <p class="muted">Core and commerce subjects for Grades 1–11.</p>
+      <div class="subjects">
+        <div class="subject"><i class="ri-function-line"></i> Math</div>
+        <div class="subject"><i class="ri-english-input"></i> English</div>
+        <div class="subject"><i class="ri-computer-line"></i> Computer Science</div>
+        <div class="subject"><i class="ri-atom-line"></i> Physics</div>
+        <div class="subject"><i class="ri-test-tube-line"></i> Chemistry</div>
+        <div class="subject"><i class="ri-bar-chart-2-line"></i> Economics</div>
+        <div class="subject"><i class="ri-briefcase-4-line"></i> Business</div>
+        <div class="subject"><i class="ri-bill-line"></i> Accounts</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="wrap">
+      <h2 class="sec-title">From the Blog</h2>
+      <p class="muted">Insights for parents: focus, routines, and learning strategies.</p>
+      <div class="blog">
+        <article class="post">
+          <img alt="Blog cover" src="https://images.unsplash.com/photo-1587385789090-60e43d1e530a?q=80&w=1600&auto=format&fit=crop" />
+          <div class="p-body">
+            <h3>Making 1:1 Time Count</h3>
+            <p class="muted">How to structure tutoring sessions for momentum and mastery.</p>
+          </div>
+        </article>
+        <article class="post">
+          <img alt="Blog cover" src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1600&auto=format&fit=crop" />
+          <div class="p-body">
+            <h3>Focus at Home</h3>
+            <p class="muted">Simple environment tweaks that boost attention and reduce friction.</p>
+          </div>
+        </article>
+        <article class="post">
+          <img alt="Blog cover" src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1600&auto=format&fit=crop" />
+          <div class="p-body">
+            <h3>Measuring Progress</h3>
+            <p class="muted">Turning goals into week-by-week wins parents can actually see.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="sec-title">Contact & Enrollment</h2>
+      <p class="muted">Fill the form and we’ll reach out within 24 hours. Or message us instantly on WhatsApp.</p>
+      <div class="contact-grid">
+        <form id="enrollForm" novalidate>
+          <div class="field">
+            <label for="childName">Student Name</label>
+            <input id="childName" name="childName" type="text" placeholder="e.g., Ayesha Khan" required>
+          </div>
+          <div class="field">
+            <label for="parentName">Parent/Guardian Name</label>
+            <input id="parentName" name="parentName" type="text" placeholder="e.g., Mr. Khan" required>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <input id="country" name="country" type="text" placeholder="e.g., UAE" required>
+          </div>
+          <div class="field">
+            <label for="whats">WhatsApp Number</label>
+            <input id="whats" name="whats" type="tel" placeholder="e.g., +971 5x xxx xxxx" required>
+          </div>
+          <div class="field">
+            <label for="grade">Grade</label>
+            <select id="grade" name="grade" required>
+              <option value="" disabled selected>Select grade</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+              <option value="" disabled selected>Select subject</option>
+              <option>Math</option>
+              <option>English</option>
+              <option>Computer Science</option>
+              <option>Physics</option>
+              <option>Chemistry</option>
+              <option>Economics</option>
+              <option>Business</option>
+              <option>Accounts</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="notes">Anything we should know?</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Goals, preferred timing, learning style..."></textarea>
+          </div>
+          <button class="btn" type="submit"><i class="ri-send-plane-2-line"></i> Submit Application</button>
+        </form>
+        <div>
+          <div class="step">
+            <h3>Why families choose us</h3>
+            <ul class="muted">
+              <li>Experienced tutors in core and commerce subjects.</li>
+              <li>1:1 attention that builds confidence and mastery.</li>
+              <li>Flexible scheduling across time zones.</li>
+              <li>Progress tracking and clear communication.</li>
+            </ul>
+            <p style="margin-top:10px" class="muted">Prefer WhatsApp? Tap the green button below and say hello.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <strong>BrightPath Tutors</strong><br>
+            <span class="muted">© <span id="year"></span> All rights reserved.</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <a class="btn ghost" href="#about">About</a>
+          <a class="btn ghost" href="#subjects">Subjects</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button (edit the phone below) -->
+  <a class="wa" id="waBtn" href="https://wa.me/15551234567" target="_blank" aria-label="Chat on WhatsApp"><i class="ri-whatsapp-line" style="font-size:28px"></i></a>
+
+  <script>
+    // ===== Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== Sticky nav shrink on scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => {
+      if (window.scrollY > 12) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    // ===== Theme toggle
+    const toggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    toggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // ===== Custom cursor (desktop only)
+    const cursor = document.querySelector('.cursor');
+    if (window.matchMedia('(pointer: fine)').matches){
+      window.addEventListener('mousemove', (e)=>{
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+      });
+      document.querySelectorAll('a, button, .subject, .step').forEach(el=>{
+        el.addEventListener('mouseenter', ()=>cursor.classList.add('grow'));
+        el.addEventListener('mouseleave', ()=>cursor.classList.remove('grow'));
+      });
+    } else {
+      cursor.remove();
+    }
+
+    // ===== Form validation + WhatsApp deep link prefill
+    const form = document.getElementById('enrollForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form).entries());
+      const msg = `New Enrollment Request:%0AStudent: ${data.childName}%0AParent: ${data.parentName}%0ACountry: ${data.country}%0AWhatsApp: ${data.whats}%0AGrade: ${data.grade}%0ASubject: ${data.subject}%0ANotes: ${encodeURIComponent(data.notes||'')}`;
+      const wa = document.getElementById('waBtn').getAttribute('href');
+      window.open(wa + `?text=${msg}`, '_blank');
+    });
+
+    // ===== GSAP Animations
+    window.addEventListener('load', ()=>{
+      if (!window.gsap || !window.ScrollTrigger) return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Hero entrance
+      gsap.from('.hero h1', {y: 20, opacity:0, duration:.8, ease:'power3.out'});
+      gsap.from('.hero p', {y: 10, opacity:0, duration:.8, delay:.1});
+      gsap.from('.hero-cta', {y: 10, opacity:0, duration:.8, delay:.2});
+      gsap.from('.illus-card', {y: 30, opacity:0, duration:.9, ease:'power3.out'});
+
+      // Parallax blob
+      const blob = document.querySelector('.blob');
+      window.addEventListener('scroll', ()=>{
+        const y = window.scrollY * 0.15;
+        blob.style.transform = `translate(-${y}px, ${y}px)`;
+      }, {passive:true});
+
+      // Sections on scroll
+      gsap.utils.toArray('section .sec-title').forEach((el)=>{
+        gsap.from(el, {y: 20, opacity:0, duration:.7, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 85%'}});
+      });
+      gsap.utils.toArray('.step, .subject, .post').forEach((el)=>{
+        gsap.from(el, {y: 24, opacity:0, duration:.6, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 90%'}});
+      });
+    });
+
+    // ===== Update WhatsApp number once here
+    // Replace 15551234567 with your number including country code, no plus needed in wa.me link.
+    // Example: Pakistan +92XXXXXXXXXX => https://wa.me/92XXXXXXXXXX
+  </script>
+</body>
+</html>
